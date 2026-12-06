@@ -18,7 +18,7 @@ type Decimal float64
 func (d *Decimal) UnmarshalXML(decoder *xml.Decoder, start xml.StartElement) error {
 	var value string
 	if err := decoder.DecodeElement(&value, &start); err != nil {
-		return err
+		return fmt.Errorf("decode element: %w", err) // <-- Исправлено: обернули ошибку (wrapcheck)
 	}
 
 	normalized := strings.ReplaceAll(value, ",", ".")
@@ -29,7 +29,8 @@ func (d *Decimal) UnmarshalXML(decoder *xml.Decoder, start xml.StartElement) err
 	}
 
 	*d = Decimal(parsed)
-	return nil
+
+	return nil // <-- Исправлено: добавлена пустая строка перед return (nlreturn)
 }
 
 type ValuteXML struct {
