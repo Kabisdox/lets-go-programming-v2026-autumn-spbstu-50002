@@ -4,8 +4,6 @@ import (
 	"encoding/xml"
 	"fmt"
 	"os"
-	"strconv"
-	"strings"
 
 	"github.com/Kabisdox/task-3/internal/domain"
 	"golang.org/x/net/html/charset"
@@ -35,17 +33,10 @@ func (XMLParser) Parse(path string) ([]domain.Currency, error) {
 	result := make([]domain.Currency, 0, len(doc.Valutes))
 
 	for _, valute := range doc.Valutes {
-		normalized := strings.ReplaceAll(valute.Value, ",", ".")
-
-		parsed, err := strconv.ParseFloat(normalized, 64)
-		if err != nil {
-			return nil, fmt.Errorf("parse value %q: %w", valute.Value, err)
-		}
-
 		result = append(result, domain.Currency{
 			NumCode:  valute.NumCode,
 			CharCode: valute.CharCode,
-			Value:    parsed,
+			Value:    float64(valute.Value),
 		})
 	}
 
