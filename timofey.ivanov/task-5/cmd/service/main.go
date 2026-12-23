@@ -19,9 +19,9 @@ const (
 func main() {
 	pipeline := conveyer.New(channelSize)
 
-	pipeline.RegisterDec(handlers.PrefixDecFunc, "input", "decorated")
+	pipeline.RegisterDecorator(handlers.PrefixDecoratorFunc, "input", "decorated")
 	pipeline.RegisterSeparator(handlers.SeparatorFunc, "decorated", []string{"first", "second"})
-	pipeline.RegisterMultiplex(handlers.MultiplexFunc, []string{"first", "second"}, "output")
+	pipeline.RegisterMultiplexer(handlers.MultiplexerFunc, []string{"first", "second"}, "output")
 
 	for _, data := range []string{"apple", "banana", "no multiplexer", "cherry"} {
 		if err := pipeline.Send("input", data); err != nil {

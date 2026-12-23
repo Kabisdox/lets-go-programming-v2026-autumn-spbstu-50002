@@ -4,7 +4,7 @@ import (
 	"context"
 )
 
-func (c *Conveyer) RegisterDec(
+func (c *Conveyer) RegisterDecorator(
 	handlerFunc func(ctx context.Context, input chan string, output chan string) error,
 	input string,
 	output string,
@@ -20,7 +20,7 @@ func (c *Conveyer) RegisterDec(
 	})
 }
 
-func (c *Conveyer) RegisterMultiplex(
+func (c *Conveyer) RegisterMultiplexer(
 	handlerFunc func(ctx context.Context, inputs []chan string, output chan string) error,
 	inputs []string,
 	output string,

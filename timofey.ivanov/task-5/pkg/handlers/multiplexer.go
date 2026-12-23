@@ -8,7 +8,7 @@ import (
 
 const noMultiplex = "no multiplex"
 
-func MultiplexFunc(ctx context.Context, inputs []chan string, output chan string) error {
+func MultiplexerFunc(ctx context.Context, inputs []chan string, output chan string) error {
 	var group sync.WaitGroup
 
 	for _, input := range inputs {

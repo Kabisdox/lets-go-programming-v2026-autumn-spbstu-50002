@@ -14,7 +14,7 @@ func TestConveyerPipeline(t *testing.T) {
 	t.Parallel()
 
 	pipeline := conveyer.New(1)
-	pipeline.RegisterDec(handlers.PrefixDecFunc, "input", "output")
+	pipeline.RegisterDecorator(handlers.PrefixDecoratorFunc, "input", "output")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()

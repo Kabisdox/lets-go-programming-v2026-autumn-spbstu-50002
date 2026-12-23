@@ -13,7 +13,7 @@ const (
 
 var errCantBeDecorated = errors.New("can't be decorated")
 
-func PrefixDecFunc(ctx context.Context, input chan string, output chan string) error {
+func PrefixDecoratorFunc(ctx context.Context, input chan string, output chan string) error {
 	for {
 		select {
 		case <-ctx.Done():
